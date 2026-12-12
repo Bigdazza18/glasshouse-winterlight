@@ -1,0 +1,8 @@
+.venv/
+node_modules/
+.runtime/
+tmp.qml
+*.zip
+*.mp4
+.DS_Store
+lights.json
