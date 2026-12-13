@@ -2,7 +2,7 @@
   "manifest": 1,
   "name": "Winterlight",
   "description": "A Christmas night in a snowy mountain village. Follow two playful penguins from the sparkling fir to the ice rink, the midnight express and a moonlit sleigh ride.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "uses": [
     "level"
   ],

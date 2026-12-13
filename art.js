@@ -2,7 +2,12 @@ const {createCanvas,Path2D}=require('@napi-rs/canvas'),fs=require('fs')
 let c,b,seed=143,rand=()=> (seed=seed*16807%2147483647)/2147483647,pi=Math.PI,cos=Math.cos,sin=Math.sin
 const ink='#101634',milk='#fff6df',gold='#ffca64',red='#ed3640',mint='#20cfad'
 function start(w,h){b=createCanvas(w,h);c=b.getContext('2d');c.lineCap=c.lineJoin='round'}
-function end(n){fs.writeFileSync('winterlight/'+n+'.webp',b.toBuffer('image/webp',92))}
+function end(n){
+  // Older webOS Qt builds lack WebP. Only the landscapes are opaque.
+  const landscape=n.startsWith('night')
+  const data=landscape ? b.toBuffer('image/jpeg',95) : b.toBuffer('image/png')
+  fs.writeFileSync('winterlight/'+n+(landscape ? '.jpg' : '.png'),data)
+}
 function grad(y,h,...a){let g=c.createLinearGradient(0,y,0,h);a.forEach((v,i)=>g.addColorStop(i/(a.length-1),v));return g}
 function rect(x,y,w,h,f,r=0){c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
 function oval(x,y,w,h,f,a=0){c.fillStyle=f;c.beginPath();c.ellipse(x,y,w,h,a,0,2*pi);c.fill()}
